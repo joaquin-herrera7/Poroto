@@ -1,0 +1,143 @@
+/* Los colores salen del patrón de corazones. */
+:root {
+  --papel: #ffffff;
+  --rojo: #dc0f4b;
+  --tinta: #4d0b20;
+  --cursiva: "Borel", "Segoe Print", "Bradley Hand", cursive;
+  --lectura: "Andika", "Trebuchet MS", sans-serif;
+}
+
+* { margin: 0; box-sizing: border-box; }
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--lectura);
+  overflow-x: clip;
+}
+
+#corazones {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+h1, #cierre, .frase, #saludo, #dias, #cancion p {
+  font-family: var(--cursiva);
+  font-weight: 400;
+  color: var(--rojo);
+}
+
+/* Borel deja mucho aire arriba de la letra; el padding la vuelve a centrar. */
+#inicio, #final {
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+h1, #cierre { line-height: 1.15; padding-top: .45em; }
+h1, #cierre { font-size: clamp(3.2rem, 8.4vw, 8.5rem); }
+h1 span, #cierre span { display: block; }
+
+#saludo {
+  max-width: 24em;
+  margin: 0 auto;
+  padding: 22vh 1.75rem 26vh;
+  font-size: clamp(1.45rem, 2.7vw, 2.6rem);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+#inicio { position: relative; }
+#animar {
+  position: absolute;
+  bottom: 21%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: .5em 1em;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font: 1.05rem var(--lectura);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#animar:hover { color: var(--rojo); }
+#animar:focus-visible { outline: 2px solid var(--rojo); border-radius: 4px; }
+
+/* Un solo escenario fijo: las fotos pasan por él mientras se baja. */
+#escenario {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.escena { position: absolute; inset: 0; margin: 0; visibility: hidden; }
+.foto { position: absolute; will-change: clip-path; }
+.foto img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.frase {
+  position: absolute;
+  font-size: clamp(1.75rem, 3.5vw, 3.6rem);
+  line-height: 1.5;
+  text-wrap: balance;
+  opacity: 0;
+}
+
+#carta {
+  max-width: 31rem;
+  margin: 0 auto;
+  padding: 22vh 1.75rem 0;
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.75;
+}
+#carta p + p { margin-top: 1.2em; }
+
+#noche { margin: 18vh auto 0; padding: 0 1.5rem; }
+#cielo { display: block; width: min(100%, 82vh); aspect-ratio: 1; margin: 0 auto; }
+#cielo-frase {
+  max-width: 25rem;
+  margin: 2rem auto 0;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#dias {
+  padding: 22vh 1.5rem 20vh;
+  font-size: clamp(2rem, 5vw, 5rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#poema {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 0 1.75rem;
+  font-size: clamp(1.08rem, 1.5vw, 1.35rem);
+  line-height: 1.7;
+}
+#poema p + p { margin-top: 1.4em; }
+/* Un verso largo que no cabe sigue con sangría, como en los libros. */
+#poema span { display: block; padding-left: 1.5em; text-indent: -1.5em; }
+#poema footer { margin-top: 2em; color: var(--rojo); }
+
+#cancion { max-width: 35rem; margin: 0 auto; padding: 24vh 1.5rem 16vh; }
+#cancion p { font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.5; text-align: center; margin-bottom: .5em; }
+#cancion iframe { display: block; width: 100%; height: 152px; border: 0; }
+
+/* Si el equipo pide menos movimiento: las mismas fotos, quietas. */
+.quieto #recorrido { height: auto !important; }
+.quieto #escenario { position: static; height: auto; overflow: visible; }
+.quieto .escena { position: static; visibility: visible; padding: 8vh 1.5rem; text-align: center; }
+.quieto .foto { position: static; margin: auto; }
+.quieto .frase { position: static; opacity: 1; margin: 1.5rem auto 0; width: auto !important; max-width: 40rem; transform: none !important; text-align: center !important; }

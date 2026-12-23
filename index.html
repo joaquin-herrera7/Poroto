@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <title>Para mi esposita</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='394 352 220 230'%3E%3Cpath fill='%23dc0f4b' d='M500 448C502 395 530 358 566 358C592 358 608 380 608 408C608 450 580 490 566 530C556 560 557 572 553 575C548 578 520 570 498 562C440 542 400 500 400 443C400 415 418 400 440 400C468 400 482 428 500 448Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika&family=Borel&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <canvas id="corazones" aria-hidden="true"></canvas>
+
+  <main>
+    <header id="inicio"><h1 id="titulo"></h1><button id="animar" type="button" hidden>Ver con animación</button></header>
+    <p id="saludo"></p>
+    <div id="recorrido"><div id="escenario"></div></div>
+    <div id="carta"></div>
+    <figure id="noche" hidden>
+      <canvas id="cielo" role="img"></canvas>
+      <figcaption id="cielo-frase"></figcaption>
+    </figure>
+    <p id="dias" hidden></p>
+    <blockquote id="poema"></blockquote>
+    <div id="cancion"></div>
+    <div id="final"><p id="cierre"></p></div>
+  </main>
+
+  <script src="textos.js"></script>
+  <script src="pagina.js"></script>
+</body>
+</html>
